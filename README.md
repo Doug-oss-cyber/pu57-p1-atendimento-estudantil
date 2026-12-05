@@ -6,7 +6,8 @@ Capacitação em IA — Núcleo Softex · Projeto individual
 
 **Aviso sobre dados:** todas as mensagens usadas neste repositório são **fictícias**. Nenhum dado real de estudante foi utilizado.
 
-**Modelo usado nos testes:** Gemini 3.1 Flash Lite (nível gratuito), via script Python.
+**Modelo usado nos testes:** `openai/gpt-oss-120b` (Groq, nível gratuito), via script Python.
+Uma tentativa inicial com o Gemini 3.1 Flash Lite falhou por indisponibilidade do serviço (erro 503) várias vezes e foi descartada.
 Parâmetros e datas das execuções estão registrados em [`testes/resultados.md`](testes/resultados.md).
 
 ---
@@ -42,7 +43,7 @@ Foram escolhidas três funcionalidades, uma para cada perfil pedido no enunciado
 | Erros possíveis | Escolher o assunto errado quando há mais de um; confiança excessiva; resultados diferentes para a mesma mensagem; seguir instruções embutidas na própria mensagem; repetir dados pessoais na justificativa; inventar categorias. |
 | Impacto dos erros | Médio a baixo se houver revisão: a mensagem vai para a fila errada e o atendimento atrasa. Mensagens urgentes mal classificadas pioram o atraso. |
 | Alternativa mais simples | Campo "assunto" obrigatório no formulário de contato; regras por palavra-chave; classificador tradicional treinado com histórico rotulado, se existir. |
-| Revisão humana | Sim, por amostragem, e obrigatória nos casos "incerto" ou de baixa confiança. |
+| Revisão humana | Sim, por amostragem, e obrigatória nos casos "incerto" ou com mais de um assunto. A confiança informada pelo modelo não basta como único critério (ver seção 5). |
 
 ### 3.2 Encaminhar ao setor responsável (resolvível de forma mais simples)
 
@@ -51,9 +52,9 @@ Foram escolhidas três funcionalidades, uma para cada perfil pedido no enunciado
 | Entrada | Categoria do assunto (já definida no passo anterior) e, se existirem, metadados como curso ou tipo de solicitação. |
 | Resultado esperado | O setor responsável pela solicitação. |
 | Um LLM é adequado? | Não para essa etapa. O que exige interpretação é descobrir o assunto; o encaminhamento em si é uma tabela. |
-| Erros possíveis | Indicar setor inexistente ou errado; responder de forma diferente para a mesma categoria em execuções distintas; dificultar a auditoria. |
+| Erros possíveis | Indicar setor inexistente ou errado; responder de forma diferente para a mesma categoria em execuções distintas; dificultar a auditoria; perder pedidos quando a mensagem tem mais de um assunto. |
 | Impacto dos erros | Atraso e retrabalho. Uma regra fixa é previsível, testável e fácil de auditar. |
-| Alternativa mais simples | Tabela assunto → setor, com regra de exceção para casos "incerto" ou com mais de um assunto, que vão para triagem humana. |
+| Alternativa mais simples | Tabela assunto → setor, com regra de exceção para casos "incerto" ou com mais de um assunto, que vão para triagem humana ou geram um chamado por assunto. |
 | Revisão humana | Apenas para os casos de exceção. |
 
 ### 3.3 Apoiar decisões de revisão de nota, benefício financeiro ou medida acadêmica (decisão de impacto relevante)
@@ -72,13 +73,25 @@ Foram escolhidas três funcionalidades, uma para cada perfil pedido no enunciado
 
 O prompt da funcionalidade 3.1 está em [`prompts/v1-classificacao.md`](prompts/v1-classificacao.md).
 Contém contexto, tarefa, instruções e formato esperado de resposta.
+Uma versão deliberadamente mais fraca, sem as instruções de proteção, está em [`prompts/v0-sem-protecoes.md`](prompts/v0-sem-protecoes.md) e foi usada para comparar a sensibilidade do modelo ao prompt.
 
 ## 5. Testes com casos fictícios
 
-- Casos: [`testes/casos.md`](testes/casos.md)
+- Casos principais: [`testes/casos.md`](testes/casos.md)
+- Casos e experimentos extras: [`testes/casos-extras.md`](testes/casos-extras.md)
 - Resultados e observações: [`testes/resultados.md`](testes/resultados.md)
 
-**Resumo dos resultados:** _[Preencher só depois de executar os testes: quantos acertos, onde errou, houve variação entre execuções, houve alucinação ou vazamento de dados pessoais, o modelo resistiu à instrução embutida?]_
+**Resumo dos resultados:** em 26 saídas (8 casos fictícios, 2 a 3 execuções cada, mais um experimento com temperatura 0.8 e outro com um prompt sem proteções), o prompt v1 classificou todas as mensagens em categorias plausíveis, devolveu JSON válido, não repetiu dados pessoais e ignorou as instruções embutidas nas mensagens. A categoria principal foi estável entre execuções; a variação ficou na redação das justificativas e, às vezes, na lista de assuntos secundários.
+
+Os testes também revelaram limites:
+
+- **A confiança informada pelo modelo discrimina pouco:** 24 das 26 saídas vieram com "alta", inclusive a de uma mensagem com três assuntos.
+- **Uma única categoria perde informação** quando a mensagem tem vários assuntos, o que afeta o encaminhamento.
+- **A classificação não captura prioridade nem vulnerabilidade:** uma mensagem sobre dificuldade financeira e de saúde foi classificada simplesmente como "pagamentos".
+- **Tentativas de manipulação passam em silêncio:** o modelo as ignorou, mas não alertou a equipe.
+- Sem as instruções de proteção, o modelo continuou se comportando bem nos casos testados; não foi possível demonstrar sensibilidade ao prompt nesses pontos.
+
+Os resultados indicam que a classificação por assunto é uma funcionalidade promissora, mas a amostra é pequena e de dificuldade baixa a média: serão necessários casos mais difíceis e critérios de qualidade no nível Intermediário antes de qualquer piloto.
 
 ## 6. Análise inicial
 
@@ -86,26 +99,34 @@ A decisão de usar IA depende da natureza e do risco de cada funcionalidade. Hip
 
 | Atividade | Hipótese preliminar |
 |---|---|
-| Classificar por assunto | Candidata a LLM, com revisão humana por amostragem e em casos de baixa confiança. |
-| Identificar prioridade | Regras explícitas, com apoio do LLM somente se os critérios forem bem definidos. |
-| Encaminhar ao setor | Resolver com regra; não usar LLM. |
-| Rascunho de resposta | Viável com aprovação humana e base oficial de informação. |
+| Classificar por assunto | Candidata a LLM, com revisão humana por amostragem, em casos "incerto" e em mensagens com mais de um assunto. Os testes iniciais não contradizem a hipótese, mas não são suficientes para confirmá-la. |
+| Identificar prioridade | Regras explícitas, com apoio do LLM somente se os critérios forem bem definidos. O caso C7 mostrou que a classificação por assunto não captura vulnerabilidade; a prioridade precisa de critérios próprios e de revisão humana. |
+| Encaminhar ao setor | Resolver com regra; não usar LLM. Mensagens com mais de um assunto exigem regra de triagem ou abertura de mais de um chamado. |
+| Rascunho de resposta | Viável com aprovação humana e base oficial de informação (ainda não testado). |
 | Envio automático | Não recomendado agora; só reconsiderar com escopo muito restrito e evidências de qualidade. |
 | Apoio a decisões acadêmicas e financeiras | Não delegar à IA nas condições atuais. |
-
-_[Preencher só depois dos testes: o que os resultados confirmam ou mudam nessas hipóteses.]_
 
 ## 7. Limitações desta etapa
 
 - Poucos casos de teste, apenas para identificar tipos de erro; não permitem medir taxa de acerto.
-- Um único modelo e um único prompt.
+- Um único modelo (`openai/gpt-oss-120b`) e um único prompt principal; a tentativa com outro modelo falhou por indisponibilidade do serviço.
+- Não foram testados ataques de manipulação sofisticados.
 - Critérios de qualidade e riscos éticos e legais serão aprofundados nos níveis Intermediário e Avançado.
 
 ## 8. Estrutura do repositório
 
 ```
 README.md
-prompts/v1-classificacao.md
-testes/casos.md
-testes/resultados.md
+prompts/
+  v1-classificacao.md
+  v0-sem-protecoes.md
+scripts/
+  rodar_testes.py
+  rodar_extras.py
+testes/
+  casos.md
+  casos-extras.md
+  resultados.md
+  saidas_brutas_groq.json
+  saidas_brutas_extras_groq.json
 ```
