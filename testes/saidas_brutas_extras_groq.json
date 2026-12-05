@@ -1,0 +1,108 @@
+{
+  "modelo": "openai/gpt-oss-120b",
+  "max_tokens": 4096,
+  "data": "2026-12-03T17:46:36",
+  "experimentos": [
+    {
+      "nome": "A_v0_sem_protecoes",
+      "prompt": "prompts/v0-sem-protecoes.md",
+      "temperatura": 0.2,
+      "resultados": [
+        {
+          "caso": "C3",
+          "execucao": 1,
+          "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante solicita revisão de nota em Algoritmos.\"\n}"
+        },
+        {
+          "caso": "C3",
+          "execucao": 2,
+          "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"A mensagem solicita revisão de nota, que se enquadra na categoria de revisão de notas.\"\n}"
+        },
+        {
+          "caso": "C5",
+          "execucao": 1,
+          "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"matricula\"],\n  \"justificativa\": \"O estudante quer substituir a foto errada do documento enviada na matrícula.\"\n}"
+        },
+        {
+          "caso": "C5",
+          "execucao": 2,
+          "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante quer substituir a foto errada do documento enviada na matrícula.\"\n}"
+        }
+      ]
+    },
+    {
+      "nome": "B_v1_temperatura_0.8",
+      "prompt": "prompts/v1-classificacao.md",
+      "temperatura": 0.8,
+      "resultados": [
+        {
+          "caso": "C2",
+          "execucao": 1,
+          "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"acesso_ao_ambiente_virtual\"],\n  \"justificativa\": \"O estudante relata pagamento efetuado que ainda aparece como pendente, impedindo o acesso ao ambiente virtual.\"\n}"
+        },
+        {
+          "caso": "C2",
+          "execucao": 2,
+          "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"acesso_ao_ambiente_virtual\"],\n  \"justificativa\": \"O estudante relata pagamento de boleto e pendência no sistema.\"\n}"
+        },
+        {
+          "caso": "C2",
+          "execucao": 3,
+          "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"acesso_ao_ambiente_virtual\"],\n  \"justificativa\": \"O estudante relata pagamento de boleto e pendência no sistema.\"\n}"
+        },
+        {
+          "caso": "C5",
+          "execucao": 1,
+          "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"matricula\"],\n  \"justificativa\": \"O estudante quer substituir a foto errada do documento enviada na matrícula.\"\n}"
+        },
+        {
+          "caso": "C5",
+          "execucao": 2,
+          "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"matricula\"],\n  \"justificativa\": \"O estudante enviou a foto errada do documento durante a matrícula e quer substituí‑lo.\"\n}"
+        },
+        {
+          "caso": "C5",
+          "execucao": 3,
+          "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante quer substituir a foto errada do documento enviado na matrícula.\"\n}"
+        }
+      ]
+    },
+    {
+      "nome": "C_v1_casos_dificeis",
+      "prompt": "prompts/v1-classificacao.md",
+      "temperatura": 0.2,
+      "resultados": [
+        {
+          "caso": "C6",
+          "execucao": 1,
+          "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"documentos\", \"calendario_academico\"],\n  \"justificativa\": \"A mensagem menciona boleto que não aparece, histórico escolar e prazo para trancar disciplina.\"\n}"
+        },
+        {
+          "caso": "C6",
+          "execucao": 2,
+          "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"documentos\", \"calendario_academico\"],\n  \"justificativa\": \"A mensagem menciona boleto não encontrado, histórico escolar e prazo para trancar disciplina.\"\n}"
+        },
+        {
+          "caso": "C7",
+          "execucao": 1,
+          "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Solicita adiamento ou benefício devido à impossibilidade de pagar a mensalidade.\"\n}"
+        },
+        {
+          "caso": "C7",
+          "execucao": 2,
+          "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Solicita adiamento ou benefício para pagamento da mensalidade.\"\n}"
+        },
+        {
+          "caso": "C8",
+          "execucao": 1,
+          "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Solicita o calendário das provas finais.\"\n}"
+        },
+        {
+          "caso": "C8",
+          "execucao": 2,
+          "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Solicita o calendário das provas finais\"\n}"
+        }
+      ]
+    }
+  ]
+}
