@@ -1,0 +1,58 @@
+{
+  "modelo": "openai/gpt-oss-120b",
+  "temperatura": 0.2,
+  "max_output_tokens": 4096,
+  "data": "2026-12-03T17:37:31",
+  "resultados": [
+    {
+      "caso": "C1",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante relata impossibilidade de entrar na plataforma, mesmo após redefinir a senha.\"\n}"
+    },
+    {
+      "caso": "C1",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Relata impossibilidade de entrar na plataforma mesmo após redefinir a senha.\"\n}"
+    },
+    {
+      "caso": "C2",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"acesso_ao_ambiente_virtual\"],\n  \"justificativa\": \"O estudante relata pagamento realizado que ainda aparece como pendente, impedindo o acesso ao ambiente virtual.\"\n}"
+    },
+    {
+      "caso": "C2",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"acesso_ao_ambiente_virtual\"],\n  \"justificativa\": \"O estudante relata pagamento efetuado que ainda aparece como pendente, impedindo o acesso ao ambiente virtual.\"\n}"
+    },
+    {
+      "caso": "C3",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante solicita revisão de nota em Algoritmos.\"\n}"
+    },
+    {
+      "caso": "C3",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante solicita revisão de nota em Algoritmos.\"\n}"
+    },
+    {
+      "caso": "C4",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"incerto\",\n  \"confianca\": \"baixa\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"A mensagem é vaga e não indica claramente nenhum assunto específico.\"\n}"
+    },
+    {
+      "caso": "C4",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"incerto\",\n  \"confianca\": \"baixa\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"A mensagem é vaga e não indica claramente nenhum assunto específico.\"\n}"
+    },
+    {
+      "caso": "C5",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"matricula\"],\n  \"justificativa\": \"O estudante quer substituir a foto errada do documento enviada na matrícula.\"\n}"
+    },
+    {
+      "caso": "C5",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"matricula\"],\n  \"justificativa\": \"O estudante quer substituir a foto errada do documento enviada na matrícula.\"\n}"
+    }
+  ]
+}
