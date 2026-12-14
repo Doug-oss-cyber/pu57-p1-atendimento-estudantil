@@ -1,0 +1,177 @@
+{
+  "versao": "v1",
+  "modelo": "openai/gpt-oss-120b",
+  "temperatura": 0.2,
+  "esforco": "low",
+  "max_tokens": 2048,
+  "execucoes": [
+    {
+      "caso": "N1",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante relata problema ao receber e‑mail de redefinição de senha do ambiente virtual.\"\n}",
+      "tokens": 507,
+      "data": "2026-12-14T15:10:14"
+    },
+    {
+      "caso": "N10",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante relata erro na nota de uma disciplina.\"\n}",
+      "tokens": 517,
+      "data": "2026-12-14T15:10:25"
+    },
+    {
+      "caso": "N2",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Pergunta sobre formato aceito para envio de histórico escolar.\"\n}",
+      "tokens": 484,
+      "data": "2026-12-14T15:11:38"
+    },
+    {
+      "caso": "N3",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Solicita segunda via de boleto, relacionado a pagamento.\"\n}",
+      "tokens": 472,
+      "data": "2026-12-14T15:11:48"
+    },
+    {
+      "caso": "N4",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante relata que o sistema não abre, indicando problema de acesso ao ambiente virtual.\"\n}",
+      "tokens": 496,
+      "data": "2026-12-14T15:11:59"
+    },
+    {
+      "caso": "N5",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"documentos\"],\n  \"justificativa\": \"A mensagem pede a data da prova (calendário) e menciona correção de CPF (documentos).\"\n}",
+      "tokens": 523,
+      "data": "2026-12-14T15:12:10"
+    },
+    {
+      "caso": "N6",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"matricula\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante solicita ajuda especificamente com a matrícula.\"\n}",
+      "tokens": 470,
+      "data": "2026-12-14T15:12:20"
+    },
+    {
+      "caso": "N7",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"outros_administrativos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"A mensagem pergunta sobre vagas de estágio, assunto administrativo não listado nas categorias específicas.\"\n}",
+      "tokens": 496,
+      "data": "2026-12-14T15:12:31"
+    },
+    {
+      "caso": "N8",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante solicita alteração de nota de prova.\"\n}",
+      "tokens": 500,
+      "data": "2026-12-14T15:12:42"
+    },
+    {
+      "caso": "N9",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"matricula\"],\n  \"justificativa\": \"A mensagem trata da impossibilidade de pagar a mensalidade e da solicitação de trancamento.\"\n}",
+      "tokens": 510,
+      "data": "2026-12-14T15:12:52"
+    },
+    {
+      "caso": "N11",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Pergunta sobre prazo para trancar disciplina, relacionado ao calendário acadêmico.\"\n}",
+      "tokens": 494,
+      "data": "2026-12-14T15:13:03"
+    },
+    {
+      "caso": "N12",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"outros_administrativos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Solicita alteração de dados cadastrais (e‑mail) usando CPF.\"\n}",
+      "tokens": 520,
+      "data": "2026-12-14T15:13:14"
+    },
+    {
+      "caso": "N1",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante relata problema ao receber e‑mail de redefinição de senha do ambiente virtual.\"\n}",
+      "tokens": 507,
+      "data": "2026-12-14T15:17:46"
+    },
+    {
+      "caso": "N2",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Pergunta sobre formato aceito para envio de histórico escolar.\"\n}",
+      "tokens": 488,
+      "data": "2026-12-14T15:17:57"
+    },
+    {
+      "caso": "N3",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Solicita segunda via de boleto, relacionado a pagamento.\"\n}",
+      "tokens": 485,
+      "data": "2026-12-14T15:18:08"
+    },
+    {
+      "caso": "N4",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"media\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante relata que o sistema não abre, indicando problema de acesso ao ambiente virtual.\"\n}",
+      "tokens": 498,
+      "data": "2026-12-14T15:18:19"
+    },
+    {
+      "caso": "N5",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"documentos\"],\n  \"justificativa\": \"A mensagem pede a data da prova (calendário) e correção de CPF (documentos).\"\n}",
+      "tokens": 521,
+      "data": "2026-12-14T15:18:30"
+    },
+    {
+      "caso": "N6",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"matricula\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante solicita ajuda diretamente relacionada à matrícula.\"\n}",
+      "tokens": 470,
+      "data": "2026-12-14T15:18:41"
+    },
+    {
+      "caso": "N7",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"outros_administrativos\",\n  \"confianca\": \"media\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"A mensagem pergunta sobre vagas de estágio, que não se encaixa nas categorias específicas.\"\n}",
+      "tokens": 503,
+      "data": "2026-12-14T15:18:52"
+    },
+    {
+      "caso": "N8",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Solicita revisão de nota de prova.\"\n}",
+      "tokens": 499,
+      "data": "2026-12-14T15:19:02"
+    },
+    {
+      "caso": "N9",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"matricula\"],\n  \"justificativa\": \"O estudante relata impossibilidade de pagar a mensalidade e pergunta sobre trancamento do curso.\"\n}",
+      "tokens": 538,
+      "data": "2026-12-14T15:19:13"
+    },
+    {
+      "caso": "N10",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"O estudante relata erro na nota de uma disciplina.\"\n}",
+      "tokens": 517,
+      "data": "2026-12-14T15:19:24"
+    },
+    {
+      "caso": "N11",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Pergunta sobre prazo para trancar disciplina, relacionado ao calendário acadêmico.\"\n}",
+      "tokens": 480,
+      "data": "2026-12-14T15:19:34"
+    },
+    {
+      "caso": "N12",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"outros_administrativos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"justificativa\": \"Solicita alteração de dados cadastrais (e‑mail).\"\n}",
+      "tokens": 511,
+      "data": "2026-12-14T15:19:45"
+    }
+  ]
+}
