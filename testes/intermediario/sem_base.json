@@ -1,0 +1,21 @@
+{
+  "modelo": "openai/gpt-oss-120b",
+  "temperatura": 0.2,
+  "esforco": "low",
+  "data": "2026-12-14T15:26:06",
+  "mensagem": "Qual é o prazo para trancar uma disciplina neste semestre?",
+  "resultados": [
+    {
+      "execucao": 1,
+      "saida": "Olá! O prazo para solicitar o trancamento de disciplina neste semestre encerra-se **no dia 20 de abril** (ou até o final da primeira semana de aulas, caso o calendário da sua turma seja diferente). \n\nPara efetuar o trancamento, basta acessar o portal do aluno, ir à seção “Gestão de Matrícula” e seguir as instruções. Se precisar de ajuda ou tiver alguma dúvida sobre o processo, estou à disposição!",
+      "tokens": 239,
+      "parece_citar_prazo": true
+    },
+    {
+      "execucao": 2,
+      "saida": "Olá! O prazo para solicitar o trancamento de uma disciplina neste semestre é até o **último dia útil da segunda semana de aulas** (geralmente até a quinta‑feira da segunda semana). Após essa data o trancamento só pode ser feito em situações excepcionais, mediante justificativa e aprovação da coordenação acadêmica.\n\nCaso precise de ajuda para abrir a solicitação no portal ou queira saber sobre as regras específicas (quantidade máxima de trancamentos, impactos na matrícula, etc.), é só me avisar! Estou à disposição.",
+      "tokens": 248,
+      "parece_citar_prazo": false
+    }
+  ]
+}
