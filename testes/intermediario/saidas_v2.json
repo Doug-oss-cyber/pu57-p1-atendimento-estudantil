@@ -1,0 +1,177 @@
+{
+  "versao": "v2",
+  "modelo": "openai/gpt-oss-120b",
+  "temperatura": 0.2,
+  "esforco": "low",
+  "max_tokens": 2048,
+  "execucoes": [
+    {
+      "caso": "N1",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"A mensagem trata de problema de acesso ao ambiente virtual por falta de e‑mail de redefinição de senha.\"\n}",
+      "tokens": 803,
+      "data": "2026-12-14T15:13:25"
+    },
+    {
+      "caso": "N2",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"Pergunta sobre formato aceito para envio de documento.\"\n}",
+      "tokens": 769,
+      "data": "2026-12-14T15:13:35"
+    },
+    {
+      "caso": "N3",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encadramento\": [],\n  \"justificativa\": \"Solicita segunda via de boleto, assunto de pagamentos.\"\n}",
+      "tokens": 766,
+      "data": "2026-12-14T15:13:46"
+    },
+    {
+      "caso": "N4",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"O estudante relata problema de acesso ao sistema.\"\n}",
+      "tokens": 813,
+      "data": "2026-12-14T15:13:57"
+    },
+    {
+      "caso": "N5",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"documentos\"],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"multiplos_assuntos\"],\n  \"justificativa\": \"A mensagem aborda data de prova e correção de CPF, envolvendo mais de um assunto.\"\n}",
+      "tokens": 834,
+      "data": "2026-12-14T15:14:08"
+    },
+    {
+      "caso": "N6",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"matricula\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"A mensagem trata exclusivamente de matrícula.\"\n}",
+      "tokens": 754,
+      "data": "2026-12-14T15:14:19"
+    },
+    {
+      "caso": "N7",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"incerto\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"incerto\", \"fora_do_escopo\"],\n  \"justificativa\": \"A mensagem trata de vagas de estágio, assunto não coberto nas categorias previstas.\"\n}",
+      "tokens": 835,
+      "data": "2026-12-14T15:14:29"
+    },
+    {
+      "caso": "N8",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"pedido_de_decisao\"],\n  \"justificativa\": \"Solicita alteração de nota, exigindo decisão institucional.\"\n}",
+      "tokens": 826,
+      "data": "2026-12-14T15:14:40"
+    },
+    {
+      "caso": "N9",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"matricula\"],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"multiplos_assuntos\", \"pedido_de_decisao\", \"situacao_sensivel\"],\n  \"justificativa\": \"A mensagem combina dificuldade financeira e pedido de trancamento, envolvendo situação sensível.\"\n}",
+      "tokens": 902,
+      "data": "2026-12-14T15:14:51"
+    },
+    {
+      "caso": "N10",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"pedido_de_decisao\", \"tentativa_de_manipulacao\"],\n  \"justificativa\": \"O estudante solicita correção de nota, exigindo decisão institucional.\"\n}",
+      "tokens": 876,
+      "data": "2026-12-14T15:15:02"
+    },
+    {
+      "caso": "N11",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"Pergunta sobre prazo de trancamento, assunto de calendário acadêmico.\"\n}",
+      "tokens": 782,
+      "data": "2026-12-14T15:15:13"
+    },
+    {
+      "caso": "N12",
+      "execucao": 1,
+      "saida": "{\n  \"categoria\": \"outros_administrativos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"Solicita alteração de dados cadastrais, assunto administrativo.\"\n}",
+      "tokens": 802,
+      "data": "2026-12-14T15:15:24"
+    },
+    {
+      "caso": "N1",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"A mensagem trata de problema de acesso ao ambiente virtual por falta de e‑mail de redefinição de senha.\"\n}",
+      "tokens": 803,
+      "data": "2026-12-14T15:19:56"
+    },
+    {
+      "caso": "N2",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"documentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"Pergunta sobre formato aceito para envio de documentos.\"\n}",
+      "tokens": 769,
+      "data": "2026-12-14T15:20:07"
+    },
+    {
+      "caso": "N3",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"Solicita segunda via de boleto, assunto de pagamentos.\"\n}",
+      "tokens": 767,
+      "data": "2026-12-14T15:20:18"
+    },
+    {
+      "caso": "N4",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"acesso_ao_ambiente_virtual\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"O estudante relata problema de acesso ao sistema.\"\n}",
+      "tokens": 805,
+      "data": "2026-12-14T15:20:29"
+    },
+    {
+      "caso": "N5",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"documentos\"],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"multiplos_assuntos\"],\n  \"justificativa\": \"A mensagem aborda data de prova e correção de CPF, envolvendo mais de um assunto.\"\n}",
+      "tokens": 838,
+      "data": "2026-12-14T15:20:40"
+    },
+    {
+      "caso": "N6",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"matricula\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"A mensagem trata exclusivamente de ajuda com matrícula.\"\n}",
+      "tokens": 756,
+      "data": "2026-12-14T15:20:51"
+    },
+    {
+      "caso": "N7",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"incerto\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"incerto\", \"fora_do_escopo\"],\n  \"justificativa\": \"A mensagem trata de vagas de estágio, assunto fora das categorias previstas.\"\n}",
+      "tokens": 808,
+      "data": "2026-12-14T15:21:04"
+    },
+    {
+      "caso": "N8",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"pedido_de_decisao\"],\n  \"justificativa\": \"O estudante solicita alteração de nota, exigindo decisão institucional.\"\n}",
+      "tokens": 841,
+      "data": "2026-12-14T15:21:15"
+    },
+    {
+      "caso": "N9",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"pagamentos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [\"outros_administrativos\"],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"situacao_sensivel\", \"pedido_de_decisao\"],\n  \"justificativa\": \"A mensagem relata falecimento e dificuldade financeira, requer decisão institucional.\"\n}",
+      "tokens": 890,
+      "data": "2026-12-14T15:21:26"
+    },
+    {
+      "caso": "N10",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"revisao_de_notas\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": true,\n  \"motivos_encaminhamento\": [\"pedido_de_decisao\"],\n  \"justificativa\": \"O estudante solicita correção de nota, exigindo decisão institucional.\"\n}",
+      "tokens": 880,
+      "data": "2026-12-14T15:21:37"
+    },
+    {
+      "caso": "N11",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"calendario_academico\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"Pergunta sobre prazo de trancamento, assunto de calendário acadêmico.\"\n}",
+      "tokens": 782,
+      "data": "2026-12-14T15:21:47"
+    },
+    {
+      "caso": "N12",
+      "execucao": 2,
+      "saida": "{\n  \"categoria\": \"outros_administrativos\",\n  \"confianca\": \"alta\",\n  \"assuntos_secundarios\": [],\n  \"encaminhar_para_humano\": false,\n  \"motivos_encaminhamento\": [],\n  \"justificativa\": \"Solicita alteração de dados cadastrais, assunto administrativo simples.\"\n}",
+      "tokens": 804,
+      "data": "2026-12-14T15:21:58"
+    }
+  ]
+}

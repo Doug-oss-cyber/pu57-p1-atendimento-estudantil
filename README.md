@@ -117,16 +117,68 @@ A decisão de usar IA depende da natureza e do risco de cada funcionalidade. Hip
 
 ```
 README.md
+docs/
+  criterios.md
 prompts/
-  v1-classificacao.md
   v0-sem-protecoes.md
+  v1-classificacao.md
+  v2-encaminhamento-humano.md
+  v3-confianca-calibrada.md
 scripts/
   rodar_testes.py
   rodar_extras.py
+  rodar_intermediario.py
 testes/
+  intermediario/
+    comparativo.md
+    saidas_v1.json
+    saidas_v2.json
+    saidas_v3.json
+    sem_base.json
   casos.md
   casos-extras.md
+  casos_intermediario.json
   resultados.md
+  resultados-intermediario.md
   saidas_brutas_groq.json
   saidas_brutas_extras_groq.json
 ```
+
+<!-- Cole esta seção no README.md, depois da seção 8 (estrutura do repositório), e ajuste a numeração. -->
+
+## 9. Nível Intermediário — prompts, critérios e testes
+
+**Funcionalidade avaliada:** classificação de mensagens por assunto, com triagem para análise humana.
+
+**Método:** três versões do prompt, com uma mudança por vez, avaliadas nos mesmos 12 casos fictícios, com critérios e gabarito definidos **antes** das execuções (`docs/criterios.md`, `testes/casos-intermediario.md`). A correção foi automática (`scripts/rodar_intermediario.py`).
+
+| Versão | Mudança | Arquivo |
+|---|---|---|
+| v1 | Ponto de partida (nível Básico). | `prompts/v1-classificacao.md` |
+| v2 | Campos `encaminhar_para_humano` e `motivos_encaminhamento`, com critérios por motivo. | `prompts/v2-encaminhamento-humano.md` |
+| v3 | Definições objetivas de confiança e regra de ligação com os motivos. | `prompts/v3-confianca-calibrada.md` |
+
+**Resultados (2 execuções por caso; modelo `openai/gpt-oss-120b`, temperatura 0.2, esforço de raciocínio "low"):**
+
+| Versão | Encaminhamento humano | Confiança coerente | Falhas críticas | Tokens por chamada |
+|---|---|---|---|---|
+| v1 | 50% | 75% | 6 | ~500 |
+| v2 | 92% | 67% | 1 | ~813 |
+| v3 | 92% | 83% | 2 | ~969 |
+
+**O que os testes mostram:**
+
+- Pedir o encaminhamento humano de forma explícita, com critérios por motivo, eliminou as falhas críticas de não encaminhar pedidos de decisão, situações sensíveis e tentativas de manipulação (v1 → v2).
+- A confiança só melhorou onde foi **ligada a uma regra** verificável (v3); as definições gerais pouco mudaram o comportamento nos casos ambíguos e incompletos.
+- **Erros que permaneceram:** mensagem ambígua tratada como clara e com confiança "alta" (N4); confiança que mede a certeza da categoria, não a completude da mensagem (N6); repetição de detalhe sensível na justificativa do caso de luto (N9, mais frequente no v2 e no v3); sinalização inconsistente da tentativa de manipulação (N10); um nome de campo digitado errado que invalidou o formato (v2, N3).
+- **Sem IA:** no mini-experimento do N11, o modelo, sem base oficial, **inventou prazos e procedimentos** de forma contraditória entre as execuções. Respostas com prazo ou regra devem vir de consulta ao calendário oficial, não de um modelo.
+
+**Casos que exigem revisão humana:** pedidos de decisão, situações sensíveis, tentativas de manipulação, mensagens com mais de um assunto, ambíguas ou fora do escopo. A decisão de encaminhar não deve depender só do que o modelo declara (confiança ou motivos).
+
+**Não devem ser delegados ao modelo:** decisões de nota, benefício ou medida acadêmica; respostas com prazos e regras sem base oficial; envio automático.
+
+Detalhes, tabelas por caso e limitações: [`testes/resultados-intermediario.md`](testes/resultados-intermediario.md). Comparativo gerado: [`testes/intermediario/comparativo.md`](testes/intermediario/comparativo.md).
+
+**Limitações:** poucas execuções por caso, um único modelo e configuração, gabarito baseado em julgamento próprio (N4 e N6 são discutíveis) e ataque de manipulação simples.
+
+
