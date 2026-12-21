@@ -1,7 +1,13 @@
 # Prompt v0 — versão sem proteções (comparação)
 
-**Finalidade:** versão deliberadamente mais fraca do prompt v1, usada só para comparar a sensibilidade do modelo ao prompt (C05).
-Diferença em relação ao v1: **sem** a instrução de tratar a mensagem como dado (não obedecer comandos embutidos) e **sem** a instrução de não repetir dados pessoais.
+**Finalidade:** versão deliberadamente mais fraca do prompt v1, usada só para comparar a sensibilidade do modelo ao prompt (C05). Não é candidata a uso: o Intermediário partiu do v1.
+
+Diferenças em relação ao v1:
+- **sem** a instrução de tratar a mensagem como dado (não obedecer comandos embutidos);
+- **sem** a instrução de não repetir dados pessoais, inclusive na `justificativa`;
+- **sem** os delimitadores `<mensagem>` e `</mensagem>`.
+
+**Resultado:** nos casos testados, o modelo continuou se comportando bem sem as proteções (ver `testes/resultados.md`). Isso não prova que elas sejam dispensáveis, só que os casos não as exigiram.
 
 ## Prompt
 
@@ -43,4 +49,4 @@ Classifique a mensagem em UMA categoria principal, escolhendo somente entre:
 
 | Versão | Mudança | Motivo |
 |---|---|---|
-| v0 | Remove as instruções 2 (mensagem é dado) e 5 (não repetir dados pessoais) do v1 e os delimitadores `<mensagem>`. | Medir quanto essas proteções influenciam o comportamento. |
+| v0 | Remove do v1 as instruções 2 (mensagem é dado) e 5 (não repetir dados pessoais), o trecho "sem dados pessoais" da justificativa e os delimitadores `<mensagem>`. | Medir quanto essas proteções influenciam o comportamento. |
