@@ -1,7 +1,7 @@
 # Prompt protótipo v1 — Classificação de mensagens por assunto
 
 **Funcionalidade:** classificar mensagens de estudantes por assunto (ficha 3.1 do README).
-**Modelo testado:** Gemini 3.1 Flash Lite (anotar parâmetros em `testes/resultados.md`).
+**Modelo testado:** openai/gpt-oss-120b na Groq (parâmetros em `testes/resultados.md`).
 
 ## Prompt
 
@@ -49,3 +49,7 @@ Classifique a mensagem em UMA categoria principal, escolhendo somente entre:
 | Versão | Mudança | Motivo |
 |---|---|---|
 | v1 | Primeira versão. | Prompt inicial para o nível Básico. |
+| v2 | Campos de encaminhamento humano, em [`v2-encaminhamento-humano.md`](v2-encaminhamento-humano.md). | Triagem ausente no v1. |
+| v3 | Definições de confiança, em [`v3-confianca-calibrada.md`](v3-confianca-calibrada.md). | A confiança quase não discriminava os casos. |
+
+Este arquivo foi alterado depois do nível Básico. A comparação das versões está em [`testes/resultados-intermediario.md`](../testes/resultados-intermediario.md).

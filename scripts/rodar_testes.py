@@ -2,10 +2,10 @@
 
 Uso (na raiz do repositório):
     pip install requests
-    python rodar_testes.py
+    python scripts/rodar_testes.py
 
-A chave vem da variável de ambiente GEMINI_API_KEY ou de um arquivo .env
-com a linha GEMINI_API_KEY=... (o .env NÃO deve ir para o Git).
+A chave vem da variável de ambiente GROQ_API_KEY ou de um arquivo .env
+com a linha GROQ_API_KEY=... (o .env NÃO deve ir para o Git).
 """
 import json
 import os
