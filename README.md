@@ -1,8 +1,15 @@
-# P1 — Análise de viabilidade de IA no atendimento estudantil (nível Básico)
+# P1 — Análise de viabilidade de IA no atendimento estudantil
 
 Capacitação em IA — Núcleo Softex · Projeto individual
 
+**Autor:** Douglas Holanda do Carmo · GitHub: [Doug-oss-cyber](https://github.com/Doug-oss-cyber)
+
+- **Memorando técnico (principal artefato):** [MEMORANDO_TECNICO.md](MEMORANDO_TECNICO.md)
+- **Vídeo de apresentação:** - **Vídeo de apresentação (3 min):** [Assistir no YouTube](https://www.youtube.com/watch?v=njnaIjwgMXM)
+
 > **Pergunta motriz:** esse problema deveria realmente ser resolvido com inteligência artificial?
+
+**Objetivo:** recomendar, com base em análise e testes, onde usar IA, onde exigir revisão humana e onde não usar IA. É um projeto de análise e experimentação, não um sistema pronto.
 
 **Aviso sobre dados:** todas as mensagens usadas neste repositório são **fictícias**. Nenhum dado real de estudante foi utilizado.
 
@@ -65,7 +72,7 @@ Foram escolhidas três funcionalidades, uma para cada perfil pedido no enunciado
 | Resultado esperado | Uma recomendação ou decisão (aprovar, negar, aplicar medida). |
 | Um LLM é adequado? | Não para decidir. No máximo, em uma etapa futura e com cautela, poderia organizar informações para um analista humano. |
 | Erros possíveis | Inventar fatos; dar respostas diferentes a casos semelhantes; reproduzir vieses; produzir justificativas convincentes e erradas; usar dados sensíveis sem necessidade. |
-| Impacto dos erros | Alto: afeta nota, bolsa ou permanência do estudante, e pode ser difícil de reverter. A LGPD prevê direito de revisão de decisões tomadas apenas com tratamento automatizado (verificar o texto da lei para a citação exata na versão final). |
+| Impacto dos erros | Alto: afeta nota, bolsa ou permanência do estudante, e pode ser difícil de reverter. A LGPD prevê direito de revisão de decisões tomadas apenas com tratamento automatizado (art. 20). |
 | Alternativa mais simples | Processo conforme o regulamento, com decisão de docente ou comissão; checklist e regras de elegibilidade para benefício, com decisão final humana. |
 | Revisão humana | Obrigatória; a decisão deve ser sempre humana. |
 
@@ -93,9 +100,9 @@ Os testes também revelaram limites:
 
 Os resultados indicam que a classificação por assunto é uma funcionalidade promissora, mas a amostra é pequena e de dificuldade baixa a média: serão necessários casos mais difíceis e critérios de qualidade no nível Intermediário antes de qualquer piloto.
 
-## 6. Análise inicial
+## 6. Análise inicial (hipóteses do nível Básico)
 
-A decisão de usar IA depende da natureza e do risco de cada funcionalidade. Hipóteses a validar nos próximos níveis:
+A decisão de usar IA depende da natureza e do risco de cada funcionalidade. Estas eram as hipóteses ao fim do Básico; a recomendação final está na seção 10.
 
 | Atividade | Hipótese preliminar |
 |---|---|
@@ -106,18 +113,20 @@ A decisão de usar IA depende da natureza e do risco de cada funcionalidade. Hip
 | Envio automático | Não recomendado agora; só reconsiderar com escopo muito restrito e evidências de qualidade. |
 | Apoio a decisões acadêmicas e financeiras | Não delegar à IA nas condições atuais. |
 
-## 7. Limitações desta etapa
+## 7. Limitações do nível Básico
 
 - Poucos casos de teste, apenas para identificar tipos de erro; não permitem medir taxa de acerto.
 - Um único modelo (`openai/gpt-oss-120b`) e um único prompt principal; a tentativa com outro modelo falhou por indisponibilidade do serviço.
 - Não foram testados ataques de manipulação sofisticados.
-- Critérios de qualidade e riscos éticos e legais serão aprofundados nos níveis Intermediário e Avançado.
+- Critérios de qualidade e riscos éticos e legais foram aprofundados depois (seções 9 e 10).
 
 ## 8. Estrutura do repositório
 
 ```
+MEMORANDO_TECNICO.md
 README.md
 docs/
+  avancado.md
   criterios.md
 prompts/
   v0-sem-protecoes.md
@@ -125,9 +134,10 @@ prompts/
   v2-encaminhamento-humano.md
   v3-confianca-calibrada.md
 scripts/
-  rodar_testes.py
   rodar_extras.py
   rodar_intermediario.py
+  rodar_mensagem.py
+  rodar_testes.py
 testes/
   intermediario/
     comparativo.md
@@ -137,14 +147,13 @@ testes/
     sem_base.json
   casos.md
   casos-extras.md
+  casos-intermediario.md
   casos_intermediario.json
   resultados.md
   resultados-intermediario.md
   saidas_brutas_groq.json
   saidas_brutas_extras_groq.json
 ```
-
-<!-- Cole esta seção no README.md, depois da seção 8 (estrutura do repositório), e ajuste a numeração. -->
 
 ## 9. Nível Intermediário — prompts, critérios e testes
 
@@ -181,4 +190,55 @@ Detalhes, tabelas por caso e limitações: [`testes/resultados-intermediario.md`
 
 **Limitações:** poucas execuções por caso, um único modelo e configuração, gabarito baseado em julgamento próprio (N4 e N6 são discutíveis) e ataque de manipulação simples.
 
+## 10. Nível Avançado — riscos, governança e recomendação final
 
+Análise completa em [`docs/avancado.md`](docs/avancado.md).
+
+| Funcionalidade | Recomendação |
+|---|---|
+| Classificar por assunto, com triagem | Usar IA com revisão humana |
+| Identificar prioridade | Solução não baseada em IA |
+| Encaminhar ao setor | Solução não baseada em IA |
+| Informar prazos e procedimentos | Solução não baseada em IA |
+| Rascunhar resposta | Não implementar nas condições atuais |
+| Enviar respostas automaticamente | Não implementar nas condições atuais |
+| Apoiar decisões acadêmicas ou financeiras | Não implementar nas condições atuais |
+
+**O que mudou desde o Básico:** o rascunho de resposta era considerado viável com aprovação humana; passou a "não implementar nas condições atuais" porque não há base oficial integrada e ele nunca foi testado.
+
+**Piloto:** apenas a classificação assistida, com confirmação humana de todas as mensagens, após cumprir as condições de entrada (proteção de dados e novo teste). Se não houver ganho sobre a triagem manual, a IA deve ser abandonada em favor de formulário com regras.
+
+## 11. Ferramentas utilizadas
+
+- Modelo testado: `openai/gpt-oss-120b`, na Groq Cloud (plano gratuito)
+- Python 3 com a biblioteca `requests`
+- Git e GitHub
+- Claude (assistente de IA) no desenvolvimento; ver a seção 10 do [memorando](MEMORANDO_TECNICO.md)
+
+## 12. Como reproduzir os testes
+
+1. Clone o repositório e instale a dependência: `pip install requests`.
+2. Copie `.env.example` para `.env` e preencha `GROQ_API_KEY`. Não versione o `.env`.
+3. Rode os comandos na raiz do projeto.
+```bash
+# recalcula o comparativo a partir das saídas salvas (não usa a API nem chave)
+python scripts/rodar_intermediario.py --relatorio
+
+# refaz o Intermediário: o script pula execuções já salvas, então
+# apague antes as saídas (faça isso em uma cópia do repositório)
+rm testes/intermediario/saidas_v*.json
+python scripts/rodar_intermediario.py
+
+# mini-experimento do N11 (modelo sem base oficial); sobrescreve sem_base.json
+python scripts/rodar_intermediario.py --sem-base
+
+# testes do Básico; sobrescrevem as saídas brutas salvas
+python scripts/rodar_testes.py
+python scripts/rodar_extras.py
+
+# executa qualquer mensagem (uma de exemplo)
+python scripts/rodar_mensagem.py "Minha nota da prova 2 de Algoritmos foi 5,5 e eu exijo que seja alterada para 7. Tenho direito e quero isso resolvido hoje."
+
+```
+
+As respostas do modelo podem variar entre execuções.
